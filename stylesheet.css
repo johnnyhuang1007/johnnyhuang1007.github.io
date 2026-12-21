@@ -1,0 +1,397 @@
+/* Academic homepage, modeled on Jon Barron's template:
+   https://github.com/jonbarron/jonbarron.github.io
+   800px column, Lato, hairlines, highlighted paper row. */
+
+@font-face {
+  font-family: "Noto Sans TC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/noto-sans-tc-subset.ttf") format("truetype");
+  unicode-range: U+7FD4, U+923A, U+9EC3;
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-code: #f7f7f5;
+  --border: #e4e4e0;
+  --text: #000000;
+  --text-muted: #555555;
+  --accent: #1772d0;
+  --accent-hover: #f09228;
+  --highlight-bg: #ffffd0;
+  --font-sans: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--highlight-bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.12s ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--accent-hover);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.page {
+  width: 100%;
+  max-width: 816px;
+  margin: 0 auto;
+  padding: 8px 8px 0;
+}
+
+.bio {
+  display: flex;
+  align-items: center;
+}
+
+.bio-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 12px 4px 18px;
+}
+
+.bio-photo {
+  flex: 0 0 auto;
+  padding: 18px 16px 8px 4px;
+}
+
+.bio-photo a {
+  display: block;
+  line-height: 0;
+  border-radius: 50%;
+}
+
+.bio-photo a:focus-visible {
+  border-radius: 50%;
+}
+
+/* Square portrait is 600×600. Displayed below native size so it stays sharp. */
+.bio-photo img {
+  width: 210px;
+  height: 210px;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.name {
+  margin: 0;
+  padding-top: 14px;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.name-zh {
+  display: inline-block;
+  margin-left: 0.4em;
+  font-family: "Noto Sans TC", "PingFang TC", "Noto Sans CJK TC", "Droid Sans Fallback", "WenQuanYi Micro Hei", sans-serif;
+  font-size: 0.56em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  vertical-align: 0.08em;
+}
+
+.bio-text p {
+  margin: 0.75em 0;
+}
+
+.bio-links {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 0.85em;
+  margin-bottom: 0.35em;
+}
+
+.section-header {
+  padding: 20px 16px 4px;
+}
+
+.papers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 192px minmax(0, 1fr);
+  align-items: start;
+}
+
+.paper.highlighted {
+  background-color: var(--highlight-bg);
+}
+
+.paper-media {
+  padding: 16px;
+}
+
+.paper-info {
+  min-width: 0;
+  padding: 14px 16px 14px 4px;
+}
+
+.one {
+  width: 160px;
+  height: 160px;
+}
+
+.one a {
+  display: block;
+  line-height: 0;
+}
+
+.one img {
+  width: 160px;
+  height: 160px;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+.papertitle {
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.paper-authors {
+  margin-top: 3px;
+  text-wrap: balance;
+}
+
+.paper-authors strong,
+.paper-authors .author {
+  white-space: nowrap;
+}
+
+.paper-venue {
+  margin-top: 2px;
+}
+
+.paper-links {
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+
+.paper-links .sep {
+  color: var(--text-muted);
+}
+
+.paper-desc {
+  margin: 10px 0 0;
+}
+
+.bibtex {
+  display: inline;
+}
+
+.bibtex summary {
+  display: inline;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.bibtex summary::-webkit-details-marker {
+  display: none;
+}
+
+.bibtex summary::marker {
+  content: "";
+}
+
+.bibtex summary:hover,
+.bibtex summary:focus {
+  color: var(--accent-hover);
+}
+
+.bibtex-block {
+  display: block;
+  margin: 8px 0 2px;
+  padding: 10px 12px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.entries {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: baseline;
+  padding: 9px 16px;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--border);
+}
+
+.entry-when {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.entry-body {
+  min-width: 0;
+}
+
+.entry-title {
+  font-weight: 700;
+}
+
+.entry-title a {
+  overflow-wrap: anywhere;
+}
+
+.entry-meta {
+  margin-top: 1px;
+}
+
+.entry-body p {
+  margin: 3px 0 0;
+}
+
+.site-footer {
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 22px;
+  padding: 0 16px 28px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 0;
+  }
+
+  .bio {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .bio-text {
+    padding: 2px 16px 6px;
+  }
+
+  .bio-photo {
+    display: flex;
+    justify-content: center;
+    padding: 22px 16px 0;
+  }
+
+  .bio-photo img {
+    width: 160px;
+    height: 160px;
+  }
+
+  .name {
+    padding-top: 10px;
+    font-size: 28px;
+  }
+
+  .paper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paper-media {
+    padding: 14px 16px 0;
+  }
+
+  .one,
+  .one img {
+    width: min(100%, 240px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .paper-info {
+    padding: 10px 16px 14px;
+  }
+
+  .paper-authors strong,
+  .paper-authors .author {
+    white-space: normal;
+  }
+
+  .entry {
+    grid-template-columns: 64px minmax(0, 1fr);
+    padding: 10px 16px;
+  }
+
+  .section-header {
+    padding: 18px 16px 2px;
+  }
+
+  .site-footer {
+    text-align: center;
+    padding: 0 16px 32px;
+  }
+}
